@@ -1,0 +1,3 @@
+[smtp]
+hostname  = { $SystemName . '.' . $DomainName }
+smarthost = 127.0.0.1

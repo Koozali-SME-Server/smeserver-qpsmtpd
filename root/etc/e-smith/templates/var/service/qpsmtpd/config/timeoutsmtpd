@@ -1,0 +1,4 @@
+{
+    my $timeout = $qpsmtpd{timeoutsmtpd} || 120;
+    $OUT = "$timeout";
+}

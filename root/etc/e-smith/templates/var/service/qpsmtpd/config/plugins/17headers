@@ -1,0 +1,8 @@
+{
+    $OUT = "headers";
+
+    # Note: You can't specify a maximum offset of 0 days, but that's fair
+    my $days = $qpsmtpd{MaximumDateOffset} || '';
+
+    $OUT .= " future $days past $days" if ($days);
+}

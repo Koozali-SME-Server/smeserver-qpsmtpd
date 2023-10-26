@@ -1,0 +1,3 @@
+[report_store]
+backend = SQL
+dsn     = dbi:SQLite:dbname=/var/lib/qpsmtpd/dmarc/reports.sqlite

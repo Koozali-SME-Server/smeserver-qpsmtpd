@@ -1,0 +1,6 @@
+{
+    return "# tnef to mime conversion disabled" 
+	unless ($qpsmtpd{tnef2mime} eq "enabled");
+    return "tnef2mime";
+}
+

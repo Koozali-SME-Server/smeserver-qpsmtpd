@@ -1,0 +1,3 @@
+{
+    $qpsmtpd{Greeting} || "$SystemName.$DomainName";
+}

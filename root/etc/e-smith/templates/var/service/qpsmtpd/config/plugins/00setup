@@ -1,0 +1,11 @@
+{
+    $bounce_unknown_user = 1;
+
+    $bounce_unknown_user = 0 
+	if (defined $EmailUnknownUser and $EmailUnknownUser ne 'returntosender');
+
+    $bounce_unknown_user = 0 
+	if (defined $DelegateMailServer and $DelegateMailServer);
+
+    "";
+}

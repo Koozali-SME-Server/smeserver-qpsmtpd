@@ -1,0 +1,6 @@
+{
+    return "# disclaimer disabled" 
+	unless ($qpsmtpd{disclaimer} || 'disabled') eq "enabled";
+    return "disclaimer";
+}
+

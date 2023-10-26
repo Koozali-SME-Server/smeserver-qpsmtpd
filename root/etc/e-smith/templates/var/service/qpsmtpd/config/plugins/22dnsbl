@@ -1,0 +1,5 @@
+{
+    return "# dnsbl disabled" unless (${qpsmtpd}{DNSBL} eq "enabled");
+
+    "dnsbl reject naughty";
+}

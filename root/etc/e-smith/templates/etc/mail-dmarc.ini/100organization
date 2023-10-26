@@ -1,0 +1,5 @@
+[organization]
+domain             = { $DomainName }
+org_name           = { $ldap{defaultCompany} || 'SME Server powered company' }
+email              = { $qpsmtpd{DMARCReportEmail} || 'admin@' . $DomainName }
+extra_contact_info = { $qpsmtpd{DMARCContactInfo} || 'http://' . $DomainName }

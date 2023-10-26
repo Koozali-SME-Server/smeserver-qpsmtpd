@@ -1,0 +1,8 @@
+{
+    $OUT = "";
+
+    for my $user ( qw(admin root) )
+    {
+    	$OUT .= "$user\@$_\n" for (@domains);
+    }
+}

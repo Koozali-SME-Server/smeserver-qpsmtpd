@@ -1,0 +1,9 @@
+{
+    use esmith::DomainsDB;
+
+    my $ddb = esmith::DomainsDB->open_ro or die "Couldn't open DomainsDB";
+
+    @domains = map $_->key, $ddb->domains;
+
+    "";
+}

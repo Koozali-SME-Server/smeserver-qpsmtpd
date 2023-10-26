@@ -1,0 +1,8 @@
+{
+    use esmith::AccountsDB;
+    use esmith::DomainsDB;
+    $a = esmith::AccountsDB->open_ro or die "Couldn't open AccountsDB";
+    $d = esmith::DomainsDB->open_ro  or die "Couldn't open DomainsDB";
+
+    $OUT = '';
+}

@@ -1,0 +1,3 @@
+[dns]
+timeout            = 5
+public_suffix_list = public_suffix_list

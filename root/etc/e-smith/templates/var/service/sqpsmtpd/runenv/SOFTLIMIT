@@ -1,0 +1,3 @@
+{
+    return "SOFTLIMIT=" . ($sqpsmtpd{Softlimit} || $qpsmtpd{Softlimit} || "50000000");
+}

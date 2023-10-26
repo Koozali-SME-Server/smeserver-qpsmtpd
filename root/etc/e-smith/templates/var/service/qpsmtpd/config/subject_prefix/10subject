@@ -1,0 +1,13 @@
+{
+
+    use esmith::ConfigDB;
+
+    my $db = esmith::ConfigDB->open_ro ||
+        die 'Could not open configuration database';
+
+    my $subject = $db->get_prop('spamassassin', 'Subject') || '';
+
+    $OUT = $subject;
+
+}
+

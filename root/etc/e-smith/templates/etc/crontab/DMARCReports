@@ -1,0 +1,8 @@
+{
+  if (( $qpsmtpd{DMARCReporting} || 'disabled' ) =~ m/^1|on|enabled|yes$/){
+    $OUT .= '15 0 * * * qpsmtpd /usr/bin/dmarc_send_reports 2>&1 | grep -v "SSL connection failed" | logger -t "DMARC Reporting"' . "\n";
+  }
+  else{
+    $OUT .= "# DMARC Reporting is disabled\n";
+  }
+}

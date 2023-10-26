@@ -1,0 +1,5 @@
+{
+    #return "# DelegateMailServer set" if $DelegateMailServer;
+
+    return "queue/qmail-queue";
+}

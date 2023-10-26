@@ -1,0 +1,3 @@
+{
+    return "INSTANCES_PER_IP=" . ($qpsmtpd{InstancesPerIP} || "5");
+}

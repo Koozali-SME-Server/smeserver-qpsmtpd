@@ -1,0 +1,5 @@
+{
+    return "# uribl disabled" unless (${qpsmtpd}{URIBL} eq "enabled");
+
+    "uribl action deny";
+}

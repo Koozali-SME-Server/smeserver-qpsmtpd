@@ -1,0 +1,9 @@
+{
+#    my $auth_smtp = ($qpsmtpd{Authentication} eq 'enabled') ? 'yes' : 'no';
+#    my $auth_ssmtp = ($sqpsmtpd{Authentication} eq 'enabled') ? 'yes' : 'no';
+
+#    $OUT = "auth/auth_cvm_unix_local";
+#    $OUT .= " cvm_socket /var/lib/cvm/cvm-unix-local.socket";
+#    $OUT .= " enable_smtp $auth_smtp";
+#    $OUT .= " enable_ssmtp $auth_ssmtp";
+}

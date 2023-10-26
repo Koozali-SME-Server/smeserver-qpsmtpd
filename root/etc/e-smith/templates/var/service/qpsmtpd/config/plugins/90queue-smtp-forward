@@ -1,0 +1,5 @@
+{
+    #return "# DelegateMailServer not set" unless $DelegateMailServer;
+
+    #return "queue/smtp-forward $DelegateMailServer";
+}

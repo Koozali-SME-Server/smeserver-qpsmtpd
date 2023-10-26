@@ -1,0 +1,7 @@
+{
+    return "# pattern_filter disabled" 
+	unless ($qpsmtpd{PatternsScan} eq "enabled");
+
+    return "virus/pattern_filter check=patterns action=deny";
+}
+

@@ -1,0 +1,11 @@
+{
+    use esmith::ConfigDB;
+
+    $pdb = esmith::ConfigDB->open_ro('mailpatterns');
+
+    return "# Couldn't open mailpatterns\n" unless $pdb;
+
+    @patterns = $pdb->get_all_by_prop(type => 'pattern');
+
+    "";
+}

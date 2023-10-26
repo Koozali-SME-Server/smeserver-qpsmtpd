@@ -1,0 +1,1 @@
+loadcheck max_load { $qpsmtpd{MaxLoad} || '7' }

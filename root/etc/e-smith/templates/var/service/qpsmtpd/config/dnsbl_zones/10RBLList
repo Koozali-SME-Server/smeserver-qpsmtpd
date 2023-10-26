@@ -1,0 +1,7 @@
+{
+    my @rbllist = split /[,]/, ${qpsmtpd}{RBLList} || '';
+
+    return "# No RBLs are defined" unless (scalar @rbllist);
+
+    return join "\n", @rbllist;
+}

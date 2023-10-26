@@ -1,0 +1,4 @@
+# This templated file is sourced by the sqpsmtpd run
+# file. Shell variables can be set here for use by the run
+# script, or environment variables can be exported for use
+# by sqpsmtpd.

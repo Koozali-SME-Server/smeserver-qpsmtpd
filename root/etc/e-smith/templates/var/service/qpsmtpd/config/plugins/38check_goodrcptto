@@ -1,0 +1,5 @@
+{
+    return "" unless $bounce_unknown_user;
+
+    "check_goodrcptto extn -";
+}
