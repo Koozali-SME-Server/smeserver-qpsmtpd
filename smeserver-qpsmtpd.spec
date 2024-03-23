@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 1
+%define release 2
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -21,8 +21,8 @@ Requires: perl(Net::IMAP::Simple) >= 1.2212
 Requires: daemontools
 Requires: qpsmtpd-plugins >= 0.0.1-sme04
 Requires: ipsvd
-Requires: e-smith-lib >= 1.16.0-08
-#Requires: e-smith-cvm-unix-local
+Requires: smeserver-lib >= 1.16.0-08
+#Requires: smeserver-cvm-unix-local
 Requires: smeserver-clamav >= 2.7.0
 Obsoletes: e-smith-obtuse-smtpd
 Obsoletes: e-smith-qmail-smtpd
@@ -33,19 +33,22 @@ Obsoletes: e-smith-qpsmtpd
 Provides: e-smith-qpsmtpd
 Obsoletes: smeserver-qpsmtpd-tnef2mime
 Provides: smeserver-qpsmtpd-tnef2mime
-Requires: e-smith-base >= 4.15.2
+Requires: smeserver-base >= 4.15.2
 Requires: perl-Convert-TNEF
 Requires: perl-IO-stringy
 Requires: perl-File-MMagic
 Requires: perl-MIME-tools
 BuildArchitectures: noarch
-BuildRequires: e-smith-devtools
+BuildRequires: smeserver-devtools
 AutoReqProv: no
 
 %description
 SME Server qpsmtpd smtpd module
 
 %changelog
+* Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-2.sme
+- Change Requires: e-smith- to Requires:smeserver-
+
 * Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
 - Update Release and Version to base version and 1st release for SME11 [SME: 12518]
 
