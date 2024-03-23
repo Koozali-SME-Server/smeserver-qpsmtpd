@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 2
+%define release 3
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -28,10 +28,11 @@ Obsoletes: e-smith-obtuse-smtpd
 Obsoletes: e-smith-qmail-smtpd
 Obsoletes: e-smith-mailfront
 Obsoletes: e-smith-ssl-mailfront
+Provides: smeserver-smtpd
 Provides: e-smith-smtpd
-Obsoletes: e-smith-qpsmtpd
+Obsoletes: e-smith-qpsmtpd < %{version}
 Provides: e-smith-qpsmtpd
-Obsoletes: smeserver-qpsmtpd-tnef2mime
+Obsoletes: smeserver-qpsmtpd-tnef2mime < %{version}
 Provides: smeserver-qpsmtpd-tnef2mime
 Requires: smeserver-base >= 4.15.2
 Requires: perl-Convert-TNEF
@@ -46,6 +47,9 @@ AutoReqProv: no
 SME Server qpsmtpd smtpd module
 
 %changelog
+* Sat Mar 23 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-3.sme
+- fix missing provides smeserver-smtpd  [SME: 12521]
+
 * Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-2.sme
 - Change Requires: e-smith- to Requires:smeserver-
 
