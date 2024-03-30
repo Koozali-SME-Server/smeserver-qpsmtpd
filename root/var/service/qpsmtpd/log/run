@@ -30,14 +30,14 @@ fi
 
 if [ $status = "enabled" ]; then
  exec                                   \
-    /usr/local/bin/setuidgid smelog     \
-    /usr/local/bin/multilog t s5000000  \
+    /usr/bin/setuidgid smelog     \
+    /usr/bin/multilog t s5000000  \
     n${num:-10}				\
     !/usr/local/bin/qplogsumm.pl /var/log/qpsmtpd
 else
  exec                                   \
-    /usr/local/bin/setuidgid smelog     \
-    /usr/local/bin/multilog t s5000000  \
+    /usr/bin/setuidgid smelog     \
+    /usr/bin/multilog t s5000000  \
     n${num:-10}				\
     /var/log/qpsmtpd
 fi

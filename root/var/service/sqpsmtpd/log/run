@@ -24,7 +24,7 @@
 num=`/sbin/e-smith/config getprop sqpsmtpd KeepLogFiles`
 
 exec					\
-    /usr/local/bin/setuidgid smelog	\
-    /usr/local/bin/multilog t s5000000	\
+    /usr/bin/setuidgid smelog	\
+    /usr/bin/multilog t s5000000	\
     n${num:-10}				\
     /var/log/sqpsmtpd
