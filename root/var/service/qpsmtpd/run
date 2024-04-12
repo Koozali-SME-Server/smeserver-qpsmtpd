@@ -51,7 +51,7 @@ export QPSMTPD_CONFIG=/var/service/qpsmtpd/config
     chmod 640 /var/lib/qpsmtpd/dmarc/reports.sqlite
 )
 
-exec /usr/local/bin/softlimit -d ${SOFTLIMIT:-50000000} -s ${SOFTLIMIT:-50000000} -l ${SOFTLIMIT:-50000000} \
+exec /usr/bin/softlimit -d ${SOFTLIMIT:-50000000} -s ${SOFTLIMIT:-50000000} -l ${SOFTLIMIT:-50000000} \
   /usr/bin/qpsmtpd-forkserver \
 	-u qpsmtpd \
 	-l 0.0.0.0 \
