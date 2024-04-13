@@ -1,0 +1,5 @@
+qpsmtpd:any:/sbin/e-smith/signal-event smeserver-qpsmtpd-update
+qpsmtpd-plugins:any:/sbin/e-smith/signal-event smeserver-qpsmtpd-update
+perl-Net*:any:/sbin/e-smith/signal-event smeserver-qpsmtpd-update
+perl-Mail-*:any:/sbin/e-smith/signal-event smeserver-qpsmtpd-update
+perl-ClamAV*:any:/sbin/e-smith/signal-event smeserver-qpsmtpd-update
