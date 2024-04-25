@@ -1,0 +1,4 @@
+TEMPLATE_PATH="/var/service/qpsmtpd/config/plugin_dirs"
+UID="root"
+GID="root"
+PERMS=0644

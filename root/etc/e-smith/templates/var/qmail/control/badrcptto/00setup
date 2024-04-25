@@ -1,9 +1,0 @@
-{
-    require esmith::AccountsDB;
-    require esmith::DomainsDB;
-    
-    %Accounts = esmith::AccountsDB->as_hash;
-    %Domains  = esmith::DomainsDB->as_hash;
-
-    "";
-}

@@ -1,4 +1,0 @@
-{
-    return "INSTANCES_PER_IP=" . 
-	($sqpsmtpd{InstancesPerIP} || $qpsmtpd{InstancesPerIP} || "5");
-}

@@ -1,6 +1,6 @@
 {
     $OUT .= '';
-    foreach my $alias ( $a->users, $a->groups, $a->pseudonyms ){
+    foreach my $alias ( $a->users, $a->groups, $a->pseudonyms, $a->get_all_by_prop(type =>"system") ){
         next unless ( $alias->prop('Visible') || '') =~ m/^(internal|none)$/i;
 
 	$OUT .= $alias->key . "\n" and next if $alias->key =~ m/@/;

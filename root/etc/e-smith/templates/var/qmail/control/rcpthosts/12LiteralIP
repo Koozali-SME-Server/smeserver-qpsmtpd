@@ -1,5 +1,0 @@
-{
-    return "" unless (defined $ExternalIP);
-
-    return "[$ExternalIP]";
-}

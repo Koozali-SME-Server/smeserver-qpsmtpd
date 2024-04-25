@@ -1,0 +1,10 @@
+#qpsmtpd
+:programname, startswith, "qpsmtpd"            /var/log/qpsmtpd/qpsmtpd.log
+& stop
+:programname, startswith, "sqpsmtpd"            /var/log/sqpsmtpd/sqpsmtpd.log
+& stop
+:programname, startswith, "uqpsmtpd"            /var/log/uqpsmtpd/uqpsmtpd.log
+& stop
+
+
+

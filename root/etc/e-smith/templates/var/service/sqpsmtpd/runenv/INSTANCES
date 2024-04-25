@@ -1,3 +1,0 @@
-{
-    return "INSTANCES=" . ($sqpsmtpd{Instances} || $qpsmtpd{Instances} || "10");
-}

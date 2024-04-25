@@ -1,0 +1,8 @@
+#------------------------------------------------------------
+#              !!DO NOT MODIFY THIS FILE!!
+#
+# Plugins are now loaded by the peers plugin from config/peers/*
+#------------------------------------------------------------
+hosts_allow
+peers
+tls ssl/cert.pem ssl/cert.pem ssl/cert.pem ssl/dhparam.pem

@@ -1,0 +1,4 @@
+TEMPLATE_PATH="/var/service/qpsmtpd/config/rhsbl_zones"
+UID="root"
+GID="root"
+PERMS=0644

@@ -1,0 +1,4 @@
+TEMPLATE_PATH="/var/service/qpsmtpd/config/badrcptto_ext"
+UID="root"
+GID="root"
+PERMS=0644

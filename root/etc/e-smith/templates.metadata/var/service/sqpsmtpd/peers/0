@@ -1,0 +1,2 @@
+PERMS=use esmith::ConfigDB; (esmith::ConfigDB->open_ro->get('qpsmtpd')->prop('access') eq "private") ? "000" : "0644"
+TEMPLATE_PATH="/var/service/qpsmtpd/peers/0"

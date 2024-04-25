@@ -1,0 +1,14 @@
+[Service]
+LimitDATA={$sqpsmtpd{Softlimit} || $qpsmtpd{Softlimit} || "150000000"}
+LimitSTACK={$sqpsmtpd{Softlimit} || $qpsmtpd{Softlimit} || "150000000"}
+LimitMEMLOCK={$sqpsmtpd{Softlimit} || $qpsmtpd{Softlimit} || "150000000"}
+Environment=
+Environment={
+$OUT  = "QPSMTPD_CONFIG=/var/service/sqpsmtpd/config";
+$OUT .= " PORT=". ($sqpsmtpd{TCPPort} || "465");
+$OUT .= " INSTANCES=" . ($sqpsmtpd{Instances} || $qpsmtpd{Instances} || "40");
+$OUT .= " INSTANCES_PER_IP=" . ($sqpsmtpd{InstancesPerIP} || $qpsmtpd{InstancesPerIP} ||"5");
+$OUT .= " PATH=/var/qmail/bin:/bin:/usr/bin:/usr/local/bin";
+$OUT .= " TCPLOCALHOST=$SystemName.$DomainName";
+}
+

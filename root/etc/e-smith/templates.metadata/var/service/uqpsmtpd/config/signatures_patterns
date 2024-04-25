@@ -1,0 +1,4 @@
+TEMPLATE_PATH="/var/service/qpsmtpd/config/signatures_patterns"
+UID="root"
+GID="root"
+PERMS=0644

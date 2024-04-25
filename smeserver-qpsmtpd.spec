@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 7
+%define release 8
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -47,6 +47,18 @@ AutoReqProv: no
 SME Server qpsmtpd smtpd module
 
 %changelog
+* Thu Apr 25 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-8.sme
+- add listening deamon on submission port 587 [SME: 6510]
+- move qpsmtpd daemons to full systemd supervision [SME: 12615]
+- separate configuration for the 3 qpsmtpd daemons [SME: 12451]
+  increase default TLS version on u/sqpsmtpd as auth is required
+- increase Softlimit  to 150M [SME: 12638] 
+- remove old qmail templates [SME: 9492]
+  template for /var/qmail/control/{badrcptto,badmailfrom,rcpthosts} 
+  also import template for config/badmailfrom from smeserver-wbl
+TODO organize peers content for u and s qpsmtpd
+TODO check if more config modules needs per service config
+
 * Sat Apr 13 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-7.sme
 - move post-transaction-actions script [SME: 12535]
 - restart qpsmtpd on major perl module updates [SME: 12434]
@@ -943,19 +955,22 @@ SME Server qpsmtpd smtpd module
 
 %prep
 %setup
-rm -rf root/usr/lib/systemd/system-preset
-
 
 %build
 perl createlinks
-mkdir -p root/var/lib/qpsmtpd/karma
-mkdir -p root/var/lib/qpsmtpd/dmarc
-mkdir -p root/home/e-smith/dkim_keys/default
-mkdir -p root/var/service/qpsmtpd/config/dkim
 
-PEERS_CONFIG=root/etc/e-smith/templates/var/service/qpsmtpd/config/peers
+DAEMONS="
+qpsmtpd
+sqpsmtpd
+uqpsmtpd
+"
+
+for deamon in $DAEMONS
+do
+PEERS_CONFIG="root/etc/e-smith/templates/var/service/$daemon/config/peers"
 mkdir -p $PEERS_CONFIG/0
 mkdir -p $PEERS_CONFIG/local
+done
 
 DISABLE_LOCAL="
 09karma
@@ -1005,27 +1020,13 @@ rm -rf $RPM_BUILD_ROOT
 rm -f %{name}-%{version}-%{release}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
     --dir /var/service/qpsmtpd "attr(1755,root,root)" \
-    --file /var/service/qpsmtpd/down "attr(0644,root,root)" \
-    --file /var/service/qpsmtpd/run "attr(0755,root,root)" \
-    --file /var/service/qpsmtpd/control/1 "attr(0755,root,root)" \
-    --dir /var/service/qpsmtpd/supervise "attr(0700,root,root)" \
-    --dir /var/service/qpsmtpd/env "attr(0755,root,root)" \
-    --file /var/service/qpsmtpd/env/PATH "attr(0644,root,root)" \
-    --dir /var/service/qpsmtpd/log "attr(1755,root,root)" \
-    --file /var/service/qpsmtpd/log/run "attr(0755,root,root)" \
-    --dir /var/service/qpsmtpd/log/supervise "attr(0700,root,root)" \
-    --dir /var/log/qpsmtpd "attr(2750,smelog,smelog)" \
+    --dir /var/log/qpsmtpd "attr(2750,root,root)" \
 	\
     --dir /var/service/sqpsmtpd "attr(1755,root,root)" \
-    --file /var/service/sqpsmtpd/down "attr(0644,root,root)" \
-    --file /var/service/sqpsmtpd/run "attr(0755,root,root)" \
-    --dir /var/service/sqpsmtpd/supervise "attr(0700,root,root)" \
-    --dir /var/service/sqpsmtpd/env "attr(0755,root,root)" \
-    --file /var/service/sqpsmtpd/env/PATH "attr(0644,root,root)" \
-    --dir /var/service/sqpsmtpd/log "attr(1755,root,root)" \
-    --file /var/service/sqpsmtpd/log/run "attr(0755,root,root)" \
-    --dir /var/service/sqpsmtpd/log/supervise "attr(0700,root,root)" \
-    --dir /var/log/sqpsmtpd "attr(2750,smelog,smelog)" \
+    --dir /var/log/sqpsmtpd "attr(2750,root,root)" \
+        \
+    --dir /var/service/uqpsmtpd "attr(1755,root,root)" \
+    --dir /var/log/uqpsmtpd "attr(2750,root,root)" \
 	\
     --file /var/service/sqpsmtpd/sqpsmtpd "attr(0755,root,root)" \
     --dir /var/spool/qpsmtpd "attr(2750,qpsmtpd,clamscan)" \
@@ -1035,12 +1036,30 @@ rm -f %{name}-%{version}-%{release}-filelist
     --dir /var/service/qpsmtpd/config/dkim "attr(2750,qpsmtpd,qpsmtpd)" \
         \
     --file /usr/local/bin/qplogsumm.pl "attr(0755,root,root)" \
+    --file /sbin/e-smith/systemd/qpsmtpd-tcpsvd "attr(0554,root,root)" \
+    --file /sbin/e-smith/systemd/qpsmtpd-init "attr(0554,root,root)" \
     > %{name}-%{version}-%{release}-filelist
 
 %pre
 /sbin/e-smith/create-system-user qpsmtpd 453 \
 	'qpsmtpd system user' /var/service/qpsmtpd /bin/false
 /usr/sbin/groupadd -r clamav 2>/dev/null || :
+
+# stop and remove runit services
+# ease the transition between runit and systemd
+if [ $1 -gt 1 ] ; then
+  if [ -e /var/service/qpsmtpd/run ] ; then
+       /usr/bin/sv d qpsmtpd
+       /usr/bin/sv d qpsmtpd/log
+  fi
+fi
+if [ $1 -gt 1 ] ; then
+  if [ -e /var/service/sqpsmtpd/run ] ; then
+       /usr/bin/sv d sqpsmtpd
+       /usr/bin/sv d sqpsmtpd/log
+  fi
+fi
+
 
 TEMPLATES_DIR=/etc/e-smith/templates/var/service/qpsmtpd/config/peers
 
