@@ -52,12 +52,10 @@ SME Server qpsmtpd smtpd module
 - move qpsmtpd daemons to full systemd supervision [SME: 12615]
 - separate configuration for the 3 qpsmtpd daemons [SME: 12451]
   increase default TLS version on u/sqpsmtpd as auth is required
-- increase Softlimit  to 150M [SME: 12638] 
+- increase Softlimit to 150M [SME: 12638] 
 - remove old qmail templates [SME: 9492]
   template for /var/qmail/control/{badrcptto,badmailfrom,rcpthosts} 
   also import template for config/badmailfrom from smeserver-wbl
-TODO organize peers content for u and s qpsmtpd
-TODO check if more config modules needs per service config
 
 * Sat Apr 13 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-7.sme
 - move post-transaction-actions script [SME: 12535]
