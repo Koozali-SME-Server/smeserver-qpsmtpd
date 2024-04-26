@@ -1,2 +1,2 @@
 PERMS=use esmith::ConfigDB; (esmith::ConfigDB->open_ro->get('uqpsmtpd')->prop('status') eq "enabled") ? "0644" : "0000"
-TEMPLATE_PATH="/var/service/qpsmtpd/peers/locals"
+TEMPLATE_PATH="/var/service/qpsmtpd/peers/local"

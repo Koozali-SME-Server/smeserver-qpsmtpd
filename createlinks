@@ -1,8 +1,12 @@
 #!/usr/bin/perl -w
 
 use esmith::Build::CreateLinks qw(:all);
+my $event;
+my $service;
+my $daemon;
+my $config;
 
-foreach my $event (qw(
+foreach $event (qw(
                     email-update
                     domain-modify
                     domain-create
@@ -14,7 +18,7 @@ foreach my $event (qw(
     event_link("domains-update-dkim", $event, "30");
 }
 
-my $service = "/var/service/qpsmtpd";
+$service = "/var/service/qpsmtpd";
 templates2events("$service/ssl/cert.pem", qw(
 			bootstrap-console-save
 			console-save
@@ -35,10 +39,10 @@ templates2events($_, qw(
                         ));
 
 #### start do this for qpsmtpd /sqpsmtpd/ uqpsmtpd
-for my $daemon ( qw(qpsmtpd sqpsmtpd uqpsmtpd) )
+for  $daemon ( qw(qpsmtpd sqpsmtpd uqpsmtpd) )
 {
 	$service = "/var/service/$daemon";
-    my $config = "$service/config"
+        $config = "$service/config";
 
 	foreach $event (qw(
 				bootstrap-console-save
@@ -163,7 +167,7 @@ for my $daemon ( qw(qpsmtpd sqpsmtpd uqpsmtpd) )
     safe_symlink("sighup",
 	"root/etc/e-smith/events/ssl-update/services2adjust/$daemon");
 
-	for my $event (qw(smeserver-qpsmtpd-update email-update console-save bootstrap-console-save post-install post-upgrade) )
+	for $event ( qw(smeserver-qpsmtpd-update email-update console-save bootstrap-console-save post-install post-upgrade) )
 	{
 		templates2events("/usr/lib/systemd/system/$daemon.service.d/50koozali.conf", $event);
 	}
@@ -172,7 +176,7 @@ for my $daemon ( qw(qpsmtpd sqpsmtpd uqpsmtpd) )
 }
 #######end of per config dir
 
-for my $event ( qw(network-create network-delete) )
+for $event ( qw(network-create network-delete) )
 {
     safe_symlink("sigusr1",
 	"root/etc/e-smith/events/$event/services2adjust/qpsmtpd");
@@ -182,10 +186,10 @@ for my $event ( qw(network-create network-delete) )
         "root/etc/e-smith/events/$event/services2adjust/uqpsmtpd");
 }
 
-my $event = 'smeserver-qpsmtpd-update';
+$event = 'smeserver-qpsmtpd-update';
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/qpsmtpd");
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/sqpsmtpd");
-safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/uqpsmtpd")
+safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/uqpsmtpd");
 templates2events("/etc/systemd/system-preset/49-koozali.preset", $event);
 event_link("systemd-reload", $event, "89");
 event_link("systemd-default", $event, "88");

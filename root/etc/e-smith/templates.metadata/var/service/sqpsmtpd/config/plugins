@@ -1,1 +1,2 @@
 OUTPUT_FILENAME="/var/service/sqpsmtpd/config/peers/0"
+TEMPLATE_PATH="/var/service/sqpsmtpd/config/peers/0"

@@ -1,1 +1,2 @@
 OUTPUT_FILENAME="/var/service/uqpsmtpd/config/peers/0"
+TEMPLATE_PATH="/var/service/uqpsmtpd/config/peers/0"
