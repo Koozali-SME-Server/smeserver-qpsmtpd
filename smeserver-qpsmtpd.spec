@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 8
+%define release 9
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -18,7 +18,6 @@ Requires: perl(Mail::DKIM::DkSignature)
 Requires: perl(ClamAV::Client)
 Requires: perl(Mail::DMARC)
 Requires: perl(Net::IMAP::Simple) >= 1.2212
-Requires: daemontools
 Requires: qpsmtpd-plugins >= 0.0.1-sme04
 Requires: ipsvd
 Requires: smeserver-lib >= 1.16.0-08
@@ -47,6 +46,10 @@ AutoReqProv: no
 SME Server qpsmtpd smtpd module
 
 %changelog
+* Mon Oct 21 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-9.sme
+- fix configuration for auth per deamon [SME: 12451]
+- remove deamontools requirement [SME: 12615]
+
 * Thu Apr 25 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-8.sme
 - add listening deamon on submission port 587 [SME: 6510]
 - move qpsmtpd daemons to full systemd supervision [SME: 12615]
@@ -1083,6 +1086,8 @@ TEMPLATES_DIR=/etc/e-smith/templates/var/service/qpsmtpd/config/peers
 [ -L $TEMPLATES_DIR/local ] && rm -f $TEMPLATES_DIR/local
 [ -L /var/service/sqpsmtpd/config ] && rm -f /var/service/sqpsmtpd/config
 [ -L /var/service/uqpsmtpd/config ] && rm -f /var/service/uqpsmtpd/config
+[ -L /etc/e-smith/templates/var/service/qpsmtpd/config/peers/0/06auth_imap ] && rm -f /etc/e-smith/templates/var/service/qpsmtpd/config/peers/0/06auth_imap
+[ -L /etc/e-smith/templates/var/service/qpsmtpd/config/peers/0/06auth_imap ] && rm -f /etc/e-smith/templates/var/service/qpsmtpd/config/peers/0/06auth_imap
 true
 
 %post
