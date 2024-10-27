@@ -15,7 +15,7 @@ SMEServer Koozali developed git repo for smeserver-qpsmtpd smeserver
 <br />https://wiki.koozali.org/Qpsmtpd:helo
 
 ## Bugzilla
-Show list of outstanding bugs: [here](https://bugs.koozali.org/buglist.cgi?component=smeserver-qpsmtpd&product=SME%20Server%2010.X&query_format=advanced&limit=0&bug_status=UNCONFIRMED&bug_status=NEW&bug_status=ASSIGNED&bug_status=REOPENED&bug_status=CONFIRMED)
+Show list of outstanding bugs: [here](https://bugs.koozali.org/buglist.cgi?quicksearch=smeserver-qpsmtpd)
 
 ## Description
 
