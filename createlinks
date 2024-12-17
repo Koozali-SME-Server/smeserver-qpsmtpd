@@ -86,6 +86,7 @@ for  $daemon ( qw(qpsmtpd sqpsmtpd uqpsmtpd) )
 					spool_dir
 					subject_prefix
 					invalid_resolvable_fromhost
+          smtproutes
 					timeout
 					timeoutsmtpd
 					tls_before_auth
