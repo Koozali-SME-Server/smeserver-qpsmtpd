@@ -1,0 +1,5 @@
+TEMPLATE_PATH="/var/service/qpsmtpd/config/smtproutes"
+UID="root"
+GID="root"
+PERMS=0644
+

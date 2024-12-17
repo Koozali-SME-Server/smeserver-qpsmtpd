@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 10
+%define release 11
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -45,7 +45,7 @@ AutoReqProv: no
 SME Server qpsmtpd smtpd module
 
 %changelog
-* Mon Nov 25 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-10.sme
+* Mon Nov 25 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-11.sme
 - make compatible for postfix [SME: 1279]
   use postfix queue, qmail queue removed
   copy templates of rcpthosts to (us)qpsmtpd for rcpt_ok 
