@@ -93,6 +93,24 @@ for  $daemon ( qw(qpsmtpd sqpsmtpd uqpsmtpd) )
 					tls_protocols
 					));
 
+  templates2events("$config/$_", qw(
+            console-save
+            bootstrap-console-save
+            domain-create
+            domain-delete
+            ip-change
+            email-update
+            host-create
+            host-delete
+            host-modify
+            post-upgrade
+            smeserver-qpsmtpd-update
+          ))
+        for (qw(
+          rcpthosts
+          smtproutes
+          ));
+
 	templates2events("$config/badrcptto_ext", qw(
 							domain-create
 							domain-delete

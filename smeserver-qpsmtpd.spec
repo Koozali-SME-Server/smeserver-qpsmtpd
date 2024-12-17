@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 9
+%define release 10
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -21,7 +21,6 @@ Requires: perl(Net::IMAP::Simple) >= 1.2212
 Requires: qpsmtpd-plugins >= 0.0.1-sme04
 Requires: ipsvd
 Requires: smeserver-lib >= 1.16.0-08
-#Requires: smeserver-cvm-unix-local
 Requires: smeserver-clamav >= 2.7.0
 Obsoletes: e-smith-obtuse-smtpd
 Obsoletes: e-smith-qmail-smtpd
@@ -46,6 +45,12 @@ AutoReqProv: no
 SME Server qpsmtpd smtpd module
 
 %changelog
+* Mon Nov 25 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-10.sme
+- make compatible for postfix [SME: 1279]
+  use postfix queue, qmail queue removed
+  copy templates of rcpthosts to (us)qpsmtpd for rcpt_ok 
+  copy templates of smtproutes to (us)qpsmtpd for check_smtp_forward 
+
 * Mon Oct 21 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-9.sme
 - fix configuration for auth per deamon [SME: 12451]
 - remove deamontools requirement [SME: 12615]
