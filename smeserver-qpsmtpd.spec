@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 11
+%define release 12
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -45,6 +45,9 @@ AutoReqProv: no
 SME Server qpsmtpd smtpd module
 
 %changelog
+* Tue Jan 14 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-12.sme
+- fix /bin/sh is needed because of pretrans scriptlet [SME: 12871]
+
 * Mon Nov 25 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-11.sme
 - make compatible for postfix [SME: 1279]
   use postfix queue, qmail queue removed
@@ -1084,16 +1087,6 @@ if [ $1 -gt 1 ] ; then
        /usr/bin/sv d sqpsmtpd/log
   fi
 fi
-
-%pretrans
-TEMPLATES_DIR=/etc/e-smith/templates/var/service/qpsmtpd/config/peers
-[ -L $TEMPLATES_DIR/0 ]     && rm -f $TEMPLATES_DIR/0
-[ -L $TEMPLATES_DIR/local ] && rm -f $TEMPLATES_DIR/local
-[ -L /var/service/sqpsmtpd/config ] && rm -f /var/service/sqpsmtpd/config
-[ -L /var/service/uqpsmtpd/config ] && rm -f /var/service/uqpsmtpd/config
-[ -L /etc/e-smith/templates/var/service/qpsmtpd/config/peers/0/06auth_imap ] && rm -f /etc/e-smith/templates/var/service/qpsmtpd/config/peers/0/06auth_imap
-[ -L /etc/e-smith/templates/var/service/qpsmtpd/config/peers/0/06auth_imap ] && rm -f /etc/e-smith/templates/var/service/qpsmtpd/config/peers/0/06auth_imap
-true
 
 %post
 
