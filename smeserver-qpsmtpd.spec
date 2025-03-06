@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 13
+%define release 14
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -20,6 +20,7 @@ Requires: perl(Mail::DMARC)
 Requires: perl(Net::IMAP::Simple) >= 1.2212
 Requires: qpsmtpd-plugins >= 0.0.1-sme04
 Requires: ipsvd
+Requires: tmpwatch
 Requires: smeserver-lib >= 1.16.0-08
 Requires: smeserver-clamav >= 2.7.0
 Obsoletes: e-smith-obtuse-smtpd
@@ -45,6 +46,9 @@ AutoReqProv: no
 SME Server qpsmtpd smtpd module
 
 %changelog
+* Thu Mar 06 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-14.sme
+- cleanup of qpsmptd spool [SME: 11671]
+
 * Sat Jan 18 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-13.sme
 - use esmith::ssl to set ciphers and protocol [SME: 12822]
   improve cipher order to get strongers first
