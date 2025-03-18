@@ -30,10 +30,6 @@ export QPSMTPD_CONFIG=/var/service/$ServiceName/config
 [ -e /var/service/qpsmtpd/config/badrcptto_patterns ] && \
     rm -f /var/service/qpsmtpd/config/badrcptto_patterns
 
-# Create dhparam
-[ -s /var/service/qpsmtpd/ssl/dhparam.pem ] || \
-    RANDFILE=/dev/null /usr/bin/openssl dhparam -out /var/service/qpsmtpd/ssl/dhparam.pem 2048
-
 # Create a default dkim key pair
 [ -s /home/e-smith/dkim_keys/default/private ] || (\
     RANDFILE=/dev/null /usr/bin/openssl genrsa -out /home/e-smith/dkim_keys/default/private 2048

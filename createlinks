@@ -212,3 +212,19 @@ safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/uqpsmtpd
 templates2events("/etc/systemd/system-preset/49-koozali.preset", $event);
 event_link("systemd-reload", $event, "89");
 event_link("systemd-default", $event, "88");
+
+$event = "dhparam-update";
+templates2events("/var/service/qpsmtpd/ssl/dhparam.pem", $event);
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/qpsmtpd");
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/sqpsmtpd");
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/uqpsmtpd");
+
+
+$event = "smeserver-base-update";
+templates2events("/var/service/qpsmtpd/ssl/dhparam.pem", $event);
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/qpsmtpd");
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/sqpsmtpd");
+safe_symlink("try-restart", "root/etc/e-smith/events/$event/services2adjust/uqpsmtpd");
+
+
+

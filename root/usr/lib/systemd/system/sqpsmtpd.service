@@ -12,6 +12,7 @@ WorkingDirectory=/var/service/sqpsmtpd/
 
 ExecStartPre=/sbin/e-smith/service-status qpsmtpd
 ExecStartPre=/sbin/e-smith/systemd/qpsmtpd-init %N
+ExecStartPre=-/sbin/e-smith/expand-template /var/service/qpsmtpd/ssl/dhparam.pem
 ExecStart=/usr/bin/qpsmtpd-forkserver \
         -u qpsmtpd \
         -l 0.0.0.0 \
