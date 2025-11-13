@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 16
+%define release 17
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -34,6 +34,7 @@ Provides: e-smith-qpsmtpd
 Obsoletes: smeserver-qpsmtpd-tnef2mime < %{version}
 Provides: smeserver-qpsmtpd-tnef2mime
 Requires: smeserver-base >= 11.0.0-23
+Requires: Requires: smeserver-postfix>= 1.0-14
 Requires: perl-Convert-TNEF
 Requires: perl-IO-stringy
 Requires: perl-File-MMagic
@@ -46,6 +47,9 @@ AutoReqProv: no
 SME Server qpsmtpd smtpd module
 
 %changelog
+* Thu Nov 13 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-17.sme
+- cleanup smtp-auth-proxy [SME: 13287]
+
 * Mon Nov 10 2025 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-16.sme
 - cleanup [SME: 13213]
 

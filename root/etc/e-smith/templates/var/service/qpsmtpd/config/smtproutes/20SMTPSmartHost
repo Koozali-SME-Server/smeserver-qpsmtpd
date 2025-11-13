@@ -6,21 +6,22 @@
     #--------------------------------------------------
 
     if (
-        $SMTPSmartHost
+        $postfix{'SMTPSmartHost'}
         &&
-        ($SMTPSmartHost ne 'off')
+        ($postfix{'SMTPSmartHost'} ne 'off')
         &&
-        ($SMTPSmartHost !~ /^\s*$/)
+        ($postfix{'SMTPSmartHost'} !~ /^\s*$/)
     )
     {
-        # Is the smtp-auth-proxy enabled?
-        if (${'smtp-auth-proxy'}{'status'} eq 'enabled')
+        # Is the authentication enabled?
+        if (${'postfix'}{'SMTPSmartHostStatus'} eq 'enabled')
         {
-            $OUT .= ":localhost:26";
+            $OUT .= "# using postfix to send to authenticated $SMTPSmartHost";
         }
         else
         {
-            $OUT .= ":$SMTPSmartHost";
+	    my $port = $postfix{'SMTPSmartHostPeerPort'}|| "25";
+            $OUT .= ":$SMTPSmartHost:$port";
         }
     }
 
