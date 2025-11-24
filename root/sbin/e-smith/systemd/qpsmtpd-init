@@ -47,3 +47,4 @@ export QPSMTPD_CONFIG=/var/service/$ServiceName/config
     chmod 640 /var/lib/qpsmtpd/dmarc/reports.sqlite
 )
 
+exit 0
