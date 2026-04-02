@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 21
+%define release 22
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -48,6 +48,9 @@ AutoReqProv: no
 SME Server qpsmtpd smtpd module
 
 %changelog
+* Thu Apr 02 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-22.sme
+- add possibility to only enable auth on LAN for qpsmtpd  [SME: 13488]
+
 * Thu Apr 02 2026 Brian Read <brianr@koozali.org> 11.0.0-21.sme
 - Add default for DB property AuthAccess [SME: 13488]
 
