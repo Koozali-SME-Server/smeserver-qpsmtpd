@@ -1,5 +1,5 @@
 {
-    return  "# auth/auth_imap disabled " if (($qpsmtpd{AuthAccess} || "private") eq "private");
+    return  "# auth/auth_imap disabled " unless (($qpsmtpd{AuthAccess} || "private") eq "public");
     my $auth_smtp = ($qpsmtpd{Authentication} eq 'enabled') ? 'yes' : 'no';
     return  "# auth/auth_imap disabled " if  $auth_smtp eq "no";
     $OUT = "auth/auth_imap 127.0.0.1 143";

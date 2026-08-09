@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 22
+%define release 23
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL2.0
@@ -48,6 +48,9 @@ AutoReqProv: no
 SME Server qpsmtpd smtpd module
 
 %changelog
+* Sat Aug 08 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-23.sme
+- improve logic for LAN only auth templates [SME: 13488]
+
 * Thu Apr 02 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-22.sme
 - add possibility to only enable auth on LAN for qpsmtpd  [SME: 13488]
 
