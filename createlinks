@@ -197,11 +197,11 @@ for  $daemon ( qw(qpsmtpd sqpsmtpd uqpsmtpd) )
 
 for $event ( qw(network-create network-delete) )
 {
-    safe_symlink("sigusr1",
+    safe_symlink("restart",
 	"root/etc/e-smith/events/$event/services2adjust/qpsmtpd");
-    safe_symlink("sigusr1",
+    safe_symlink("restart",
         "root/etc/e-smith/events/$event/services2adjust/sqpsmtpd");
-    safe_symlink("sigusr1",
+    safe_symlink("restart",
         "root/etc/e-smith/events/$event/services2adjust/uqpsmtpd");
 }
 
