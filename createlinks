@@ -72,6 +72,7 @@ for  $daemon ( qw(qpsmtpd sqpsmtpd uqpsmtpd) )
 					badrcptto
 					badrcptto_ext
 					badmailfrom
+					databytes
 					dnsbl_zones
 					dnsbl_allow
 					uribl_zones

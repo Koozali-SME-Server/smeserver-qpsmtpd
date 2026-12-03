@@ -4,7 +4,7 @@ Summary: SME Server qpsmtpd module
 %define name smeserver-qpsmtpd
 Name: %{name}
 %define version 11.0.0
-%define release 24
+%define release 25
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL2.0
@@ -48,6 +48,9 @@ AutoReqProv: no
 SME Server qpsmtpd smtpd module
 
 %changelog
+* Wed Dec 02 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-25.sme
+- add databytes file for postfix MaxMessageSize [SME: 13875]
+
 * Mon Nov 23 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-24.sme
 - retart on network events [SME: 13792]
 

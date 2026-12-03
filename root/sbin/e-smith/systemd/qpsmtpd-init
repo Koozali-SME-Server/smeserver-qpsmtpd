@@ -24,9 +24,6 @@ export QPSMTPD_CONFIG=/var/service/$ServiceName/config
 
 /sbin/e-smith/systemd/qpsmtpd-tcpsvd $ServiceName
 
-#cleanup pre SME10
-[ -e /var/service/qpsmtpd/config/databytes ] && \
-    rm -f /var/service/qpsmtpd/config/databytes
 [ -e /var/service/qpsmtpd/config/badrcptto_patterns ] && \
     rm -f /var/service/qpsmtpd/config/badrcptto_patterns
 

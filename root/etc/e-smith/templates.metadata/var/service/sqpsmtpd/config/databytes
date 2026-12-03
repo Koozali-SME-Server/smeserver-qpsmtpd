@@ -1,0 +1,5 @@
+TEMPLATE_PATH="/var/service/qpsmtpd/config/databytes"
+UID="root"
+GID="root"
+PERMS=0644
+
